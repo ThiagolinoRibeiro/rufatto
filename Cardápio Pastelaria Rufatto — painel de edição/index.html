@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardápio Pastelaria Rufatto — painel de edição</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Lora:wght@400;600&family=Oswald:wght@400;500;600&family=Playfair+Display:wght@800&family=Ultra&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="marca">
+    <span class="marca-selo" aria-hidden="true">R</span>
+    <div>
+      <h1>Cardápio Pastelaria Rufatto</h1>
+      <p>Troque preços e textos e baixe o cardápio atualizado.</p>
+    </div>
+  </div>
+  <div class="topo-acoes">
+    <span id="status" class="status" role="status"></span>
+    <button id="btn-png" type="button" class="acao">Baixar imagem (PNG)</button>
+    <button id="btn-pdf" type="button" class="acao primaria">Baixar PDF</button>
+    <button id="btn-pdf-grafica" type="button" class="acao">PDF para gráfica</button>
+  </div>
+</header>
+
+<main class="corpo">
+  <section class="painel" aria-label="Edição do cardápio">
+    <p class="ajuda">
+      As alterações aparecem na hora na pré-visualização ao lado e ficam guardadas
+      neste navegador. Quando terminar, use os botões lá em cima para baixar.
+    </p>
+    <div id="editor"></div>
+  </section>
+
+  <section class="visor" aria-label="Pré-visualização">
+    <div class="visor-barra">
+      <div class="abas" role="tablist">
+        <button type="button" class="aba ativa" data-pagina="1" role="tab">Frente</button>
+        <button type="button" class="aba" data-pagina="2" role="tab">Verso</button>
+      </div>
+      <label class="opcao"><input type="checkbox" id="corte"> Mostrar linha de corte</label>
+    </div>
+    <div class="folha">
+      <canvas id="preview" width="612" height="998" aria-label="Pré-visualização do cardápio"></canvas>
+      <p id="aviso-carregando" class="carregando">Preparando o cardápio…</p>
+    </div>
+    <p class="nota">
+      <strong>Baixar PDF</strong> gera o cardápio no tamanho final (21 × 34,6 cm), bom para enviar e imprimir.
+      <strong>PDF para gráfica</strong> inclui os 3 mm de sangria que a gráfica pede.
+    </p>
+  </section>
+</main>
+
+<div id="aviso" class="aviso" role="status"></div>
+
+<div id="dialogo" class="dialogo-fundo" hidden>
+  <div class="dialogo" role="alertdialog" aria-modal="true">
+    <p class="dialogo-texto"></p>
+    <div class="dialogo-botoes">
+      <button type="button" class="secundario dialogo-nao">Cancelar</button>
+      <button type="button" class="acao primaria dialogo-sim">Continuar</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
