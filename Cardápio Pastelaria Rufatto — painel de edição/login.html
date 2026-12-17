@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Entrar — Cardápio Pastelaria Rufatto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400&family=Oswald:wght@500;600&family=Ultra&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: radial-gradient(circle at 50% 0%, #4a2412 0%, #2e1408 60%);
+    color: #faebd7;
+    font: 15px/1.5 "Lora", Georgia, serif;
+  }
+  .cartao {
+    width: 100%;
+    max-width: 360px;
+    padding: 34px 28px 28px;
+    border-radius: 18px;
+    background: #fffaf1;
+    color: #3d2415;
+    text-align: center;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .45);
+  }
+  .selo {
+    display: grid; place-items: center;
+    width: 58px; height: 58px; margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #de550c; color: #fff;
+    font: 400 30px/1 "Ultra", Georgia, serif;
+    box-shadow: inset 0 0 0 3px rgba(255, 241, 222, .55);
+  }
+  h1 { margin: 0; font: 600 20px/1.2 "Oswald", sans-serif; letter-spacing: .3px; }
+  p.sub { margin: 4px 0 24px; color: #8a705c; font-size: 14px; }
+  .digitos { display: flex; justify-content: center; gap: 10px; }
+  .digitos input {
+    width: 56px; height: 66px;
+    border: 2px solid #e3d2b8; border-radius: 12px;
+    background: #fff; color: #3d2415;
+    font: 400 28px/1 "Ultra", Georgia, serif;
+    text-align: center;
+    caret-color: #de550c;
+    -webkit-text-security: disc;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .digitos input:focus { outline: none; border-color: #de550c; box-shadow: 0 0 0 4px rgba(222, 85, 12, .18); }
+  .digitos.erro { animation: tremer .4s; }
+  .digitos.erro input { border-color: #b3261e; }
+  @keyframes tremer {
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+  }
+  .msg { min-height: 22px; margin: 16px 0 6px; font-size: 14px; color: #b3261e; }
+  .msg.espera { color: #8a705c; }
+  button {
+    width: 100%; padding: 12px;
+    border: 0; border-radius: 10px;
+    background: #de550c; color: #fff;
+    font: 500 16px "Oswald", sans-serif; letter-spacing: .3px;
+    cursor: pointer;
+  }
+  button:hover { background: #b84409; }
+  button:disabled { opacity: .6; cursor: progress; }
+</style>
+</head>
+<body>
+<form class="cartao" id="form" autocomplete="off">
+  <div class="selo" aria-hidden="true">R</div>
+  <h1>Cardápio Pastelaria Rufatto</h1>
+  <p class="sub">Digite o PIN de 4 números para editar.</p>
+
+  <div class="digitos" id="digitos" role="group" aria-label="PIN">
+    <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="1º número" autofocus>
+    <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="2º número">
+    <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="3º número">
+    <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="4º número">
+  </div>
+
+  <p class="msg" id="msg" role="status"></p>
+  <button type="submit" id="entrar">Entrar</button>
+</form>
+
+<script>
+  const caixas = [...document.querySelectorAll('#digitos input')];
+  const grupo = document.getElementById('digitos');
+  const msg = document.getElementById('msg');
+  const btn = document.getElementById('entrar');
+  let enviando = false;
+
+  const pin = () => caixas.map(c => c.value).join('');
+
+  function preencher(texto, inicio = 0) {
+    const nums = texto.replace(/\D/g, '').slice(0, 4 - inicio).split('');
+    nums.forEach((n, j) => { caixas[inicio + j].value = n; });
+    const prox = Math.min(inicio + nums.length, 3);
+    caixas[prox].focus();
+    if (pin().length === 4) enviar();
+  }
+
+  caixas.forEach((c, i) => {
+    c.addEventListener('input', () => {
+      grupo.classList.remove('erro');
+      msg.textContent = '';
+      const v = c.value;
+      c.value = '';
+      if (v) preencher(v, i);
+    });
+    c.addEventListener('keydown', e => {
+      if (e.key === 'Backspace' && !c.value && i > 0) { caixas[i - 1].value = ''; caixas[i - 1].focus(); e.preventDefault(); }
+      if (e.key === 'ArrowLeft' && i > 0) caixas[i - 1].focus();
+      if (e.key === 'ArrowRight' && i < 3) caixas[i + 1].focus();
+    });
+    c.addEventListener('focus', () => c.select());
+    c.addEventListener('paste', e => { e.preventDefault(); preencher(e.clipboardData.getData('text'), i); });
+  });
+
+  async function enviar() {
+    if (enviando) return;
+    const p = pin();
+    if (p.length !== 4) { msg.className = 'msg'; msg.textContent = 'Digite os 4 números.'; return; }
+    enviando = true;
+    btn.disabled = true;
+    msg.className = 'msg espera';
+    msg.textContent = 'Conferindo…';
+    try {
+      const r = await fetch('/api/entrar', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ pin: p }),
+        credentials: 'same-origin'
+      });
+      if (r.ok) { location.replace('/'); return; }
+      const d = await r.json().catch(() => ({}));
+      falhar(d.erro || 'Não consegui entrar.');
+    } catch (e) {
+      falhar('Sem conexão. Tente de novo.');
+    }
+  }
+
+  function falhar(texto) {
+    enviando = false;
+    btn.disabled = false;
+    msg.className = 'msg';
+    msg.textContent = texto;
+    grupo.classList.remove('erro');
+    void grupo.offsetWidth;
+    grupo.classList.add('erro');
+    caixas.forEach(c => { c.value = ''; });
+    caixas[0].focus();
+  }
+
+  document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); enviar(); });
+</script>
+</body>
+</html>

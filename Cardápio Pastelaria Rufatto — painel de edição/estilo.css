@@ -88,6 +88,9 @@ button { font-size: 14px; cursor: pointer; }
 .acao.primaria { background: var(--laranja); border-color: var(--laranja); color: #fff; }
 .acao.primaria:hover { background: var(--laranja-escuro); }
 .acao:disabled { opacity: .55; cursor: progress; }
+a.acao { text-decoration: none; font-family: "Oswald", system-ui, sans-serif; font-size: 14px; }
+.acao.sair { border-color: transparent; background: transparent; color: #d9bda2; }
+.acao.sair:hover { color: #fff; background: rgba(255, 241, 222, .1); }
 
 .secundario {
   padding: 8px 13px;
