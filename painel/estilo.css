@@ -376,7 +376,7 @@ body.pronto .carregando { display: none; }
 
 /* ---------- menu de arquivos para a gráfica ---------- */
 
-.menu-grafica { max-width: 440px; width: 100%; }
+.menu-grafica { max-width: 440px; width: 100%; max-height: calc(100vh - 40px); overflow-y: auto; }
 .menu-grafica h2 { margin: 0 0 6px; font-size: 19px; font-weight: 600; }
 .menu-grafica-ajuda { margin: 0 0 14px; font-size: 13.5px; color: var(--tinta-clara); }
 .opcao-grafica {
