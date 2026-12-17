@@ -2,12 +2,12 @@
 
 Painel para editar sabores, descrições e preços do cardápio e baixar PNG/PDF
 (inclusive as versões para a gráfica). Fica na pasta
-`Cardápio Pastelaria Rufatto — painel de edição/`.
+`painel/`.
 
 ## Publicar na Vercel
 
 1. **Importar o repositório** na Vercel. Em *Settings → General → Root Directory*,
-   escolha a pasta `Cardápio Pastelaria Rufatto — painel de edição`.
+   escolha a pasta `painel`. Build Command vazio e Output Directory `.`.
    Framework: *Other*, sem comando de build.
 2. **Criar o Redis do limite de tentativas:** *Storage* (ou *Marketplace*) →
    **Upstash for Redis** → plano gratuito → conectar ao projeto. Isso cria
