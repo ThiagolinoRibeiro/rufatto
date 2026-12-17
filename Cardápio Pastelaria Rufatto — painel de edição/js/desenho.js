@@ -11,7 +11,8 @@ const FONTES_USADAS = [
   '600 8px Lora',
   '500 11px Oswald',
   '600 12px Oswald',
-  '400 17px "Kaushan Script"'
+  '400 17px "Kaushan Script"',
+  '400 6px Oswald'
 ];
 
 export async function carregarFontes() {

@@ -1,6 +1,6 @@
 import { PADRAO, PAGINA } from './dados.js';
 import { carregarFontes, desenhar } from './desenho.js';
-import { baixarImagem, baixarPDF, baixarDados, prepararDownloads } from './exportar.js';
+import { baixarImagem, baixarPDF, baixarPDFGrafica, baixarDados, prepararDownloads } from './exportar.js';
 import { avisar, confirmar } from './ui.js';
 
 const CHAVE = 'cardapio-rufatto-v1';
@@ -60,6 +60,7 @@ function desenharPreview() {
   const caixa = canvas.parentElement;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const larguraCss = caixa.clientWidth;
+  if (!larguraCss) return; // prévia escondida (modo edição no celular)
   const escala = (larguraCss * dpr) / PAGINA.largura;
   canvas.width = Math.round(PAGINA.largura * escala);
   canvas.height = Math.round(PAGINA.altura * escala);
@@ -371,9 +372,41 @@ function ligarAcoes() {
   document.getElementById('btn-png').addEventListener('click', e =>
     ocupado(e.currentTarget, () => baixarImagem(paginaAtiva, estado, artes)));
   document.getElementById('btn-pdf').addEventListener('click', e =>
-    ocupado(e.currentTarget, () => baixarPDF(estado, artes, { comSangria: false })));
-  document.getElementById('btn-pdf-grafica').addEventListener('click', e =>
-    ocupado(e.currentTarget, () => baixarPDF(estado, artes, { comSangria: true })));
+    ocupado(e.currentTarget, () => baixarPDF(estado, artes)));
+
+  // Menu com os PDFs para a gráfica
+  const menu = document.getElementById('menu-grafica');
+  const fecharMenu = () => { menu.hidden = true; };
+  document.getElementById('btn-pdf-grafica').addEventListener('click', () => {
+    menu.hidden = false;
+    menu.querySelector('.opcao-grafica').focus();
+  });
+  menu.querySelector('.menu-grafica-fechar').addEventListener('click', fecharMenu);
+  menu.addEventListener('click', e => { if (e.target === menu) fecharMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) fecharMenu(); });
+  menu.querySelectorAll('.opcao-grafica').forEach(b => b.addEventListener('click', async () => {
+    const opcoes = menu.querySelectorAll('.opcao-grafica');
+    opcoes.forEach(x => { x.disabled = true; });
+    const span = b.querySelector('span'), antes = span.textContent;
+    span.textContent = 'Preparando o arquivo… pode levar alguns segundos.';
+    try {
+      await baixarPDFGrafica(b.dataset.tipo, estado, artes);
+    } catch (err) {
+      avisar('Não consegui gerar o PDF: ' + (err && err.message || err), 'erro');
+    } finally {
+      span.textContent = antes;
+      opcoes.forEach(x => { x.disabled = false; });
+    }
+  }));
+
+  // Celular: alterna entre a tela de edição e a do cardápio.
+  document.querySelectorAll('.alternar-btn').forEach(b => b.addEventListener('click', () => {
+    const ver = b.dataset.modo === 'ver';
+    document.body.classList.toggle('modo-ver', ver);
+    document.querySelectorAll('.alternar-btn').forEach(x => x.classList.toggle('ativo', x === b));
+    window.scrollTo(0, 0);
+    if (ver) desenharPreview();
+  }));
 
   let t;
   window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(desenharPreview, 150); });

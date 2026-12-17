@@ -31,7 +31,7 @@
 <main class="corpo">
   <section class="painel" aria-label="Edição do cardápio">
     <p class="ajuda">
-      As alterações aparecem na hora na pré-visualização ao lado e ficam guardadas
+      As alterações aparecem na hora na pré-visualização do cardápio e ficam guardadas
       neste navegador. Quando terminar, use os botões lá em cima para baixar.
     </p>
     <div id="editor"></div>
@@ -51,12 +51,39 @@
     </div>
     <p class="nota">
       <strong>Baixar PDF</strong> gera o cardápio no tamanho final (21 × 34,6 cm), bom para enviar e imprimir.
-      <strong>PDF para gráfica</strong> inclui os 3 mm de sangria que a gráfica pede.
+      <strong>PDF para gráfica</strong> oferece as versões CMYK e RGB com 3 mm de sangria e uma com marcas de corte.
     </p>
   </section>
 </main>
 
+<nav class="alternar" aria-label="Alternar entre edição e cardápio">
+  <button type="button" class="alternar-btn ativo" data-modo="editar">✎ Editar</button>
+  <button type="button" class="alternar-btn" data-modo="ver">☰ Ver cardápio</button>
+</nav>
+
 <div id="aviso" class="aviso" role="status"></div>
+
+<div id="menu-grafica" class="dialogo-fundo" hidden>
+  <div class="dialogo menu-grafica" role="dialog" aria-modal="true" aria-labelledby="menu-grafica-titulo">
+    <h2 id="menu-grafica-titulo">Arquivos para a gráfica</h2>
+    <p class="menu-grafica-ajuda">Todos com as duas páginas (frente e verso), formato final 210 × 346 mm e 3 mm de sangria. Pergunte à gráfica qual ela prefere.</p>
+    <button type="button" class="opcao-grafica" data-tipo="cmyk-sangria">
+      <strong>CMYK com sangria</strong>
+      <span>Cores já convertidas para impressão. 216 × 352 mm.</span>
+    </button>
+    <button type="button" class="opcao-grafica" data-tipo="rgb-sangria">
+      <strong>RGB com sangria</strong>
+      <span>Cores de tela; a gráfica faz a conversão. 216 × 352 mm.</span>
+    </button>
+    <button type="button" class="opcao-grafica" data-tipo="rgb-marcas">
+      <strong>RGB com marcas de corte</strong>
+      <span>Margem branca com marcas de corte e identificação da página. 236 × 372 mm.</span>
+    </button>
+    <div class="dialogo-botoes">
+      <button type="button" class="secundario menu-grafica-fechar">Fechar</button>
+    </div>
+  </div>
+</div>
 
 <div id="dialogo" class="dialogo-fundo" hidden>
   <div class="dialogo" role="alertdialog" aria-modal="true">
