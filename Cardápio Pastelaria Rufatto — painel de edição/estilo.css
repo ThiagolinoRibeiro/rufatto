@@ -432,7 +432,9 @@ body.pronto .carregando { display: none; }
   .alternar-btn.ativo { background: var(--laranja); border-color: var(--laranja); color: #fff; }
 
   /* topo mais enxuto, sem ficar grudado */
-  .topo { position: static; padding: 12px; gap: 10px; }
+  .topo { position: relative; padding: 12px; gap: 10px; }
+  .topo-acoes .acao.sair { position: absolute; top: 12px; right: 10px; padding: 7px 10px; }
+  .marca { padding-right: 56px; }
   .topo h1 { font-size: 16px; }
   .topo p { display: none; }
   .marca-selo { width: 34px; height: 34px; font-size: 18px; }
