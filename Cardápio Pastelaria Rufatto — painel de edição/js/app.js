@@ -374,6 +374,22 @@ function ligarAcoes() {
   document.getElementById('btn-pdf').addEventListener('click', e =>
     ocupado(e.currentTarget, () => baixarPDF(estado, artes)));
 
+  // Sair: apaga a sessão no servidor da Vercel e volta para a tela do PIN.
+  document.getElementById('btn-sair').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    b.disabled = true;
+    try {
+      const r = await fetch('/api/sair', { method: 'POST', credentials: 'same-origin' });
+      if (r.ok) { location.replace('/login.html'); return; }
+      avisar(r.status === 404
+        ? 'O Sair só funciona no site publicado na Vercel (aqui não há login).'
+        : 'Não consegui sair agora. Tente de novo.', 'erro');
+    } catch (err) {
+      avisar('Sem conexão. Tente de novo.', 'erro');
+    }
+    b.disabled = false;
+  });
+
   // Menu com os PDFs para a gráfica
   const menu = document.getElementById('menu-grafica');
   const fecharMenu = () => { menu.hidden = true; };
